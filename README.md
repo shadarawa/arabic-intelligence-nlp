@@ -14,9 +14,19 @@ Hugging Face transformer fine-tuning workflow.
 The Flask web application includes:
 - Arabic-first interface with a polished dashboard.
 - Single-text sentiment classification.
+- <img width="1573" height="752" alt="image" src="https://github.com/user-attachments/assets/5bc3065a-925e-4d8f-b2ca-7dd0fb663e69" />
+
 - Batch CSV analysis with downloadable predictions.
+<img width="1553" height="537" alt="image" src="https://github.com/user-attachments/assets/bcaa9179-74cf-4264-82f6-300898067f17" />
+ 
 - Model training and evaluation pages.
+  <img width="1562" height="717" alt="image" src="https://github.com/user-attachments/assets/7dbb6c97-d510-40b5-8698-1953f3df0db0" />
+
 - Methodology and undergraduate teaching materials.
+
+  <img width="1548" height="802" alt="image" src="https://github.com/user-attachments/assets/dc6d8405-98b5-4a64-b3fa-35182074dfb1" />
+  
+
 
 Run locally with `python app.py`. For public deployment, follow
 [DEPLOYMENT.md](DEPLOYMENT.md). A public URL is created only after the repository is deployed to a Python web host.
