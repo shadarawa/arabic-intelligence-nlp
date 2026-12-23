@@ -244,6 +244,6 @@ pytest -q
 - More detailed error analysis and experiment tracking.
 
 ## Author
-
-**Project Team**  
+SHADA RAWASHDEH
+**Project**  
 Data Science & Artificial Intelligence | Computer Science MSc Student
