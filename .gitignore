@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+models/*.joblib
+reports/*.json
+reports/*.csv
+reports/*.png
+!models/.gitkeep
+!reports/.gitkeep
+.ipynb_checkpoints/
+instance/
+*.log

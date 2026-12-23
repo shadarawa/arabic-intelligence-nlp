@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arabic Intelligence NLP — an interactive Arabic text analysis and machine learning workbench.">
+  <title>Arabic Intelligence | NLP Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>AI</span></div>
+        <div class="brand-copy">
+          <strong>ARABIC INTELLIGENCE</strong>
+          <small>NLP WORKBENCH</small>
+        </div>
+      </div>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview">
+          <span class="nav-icon">◫</span><span>نظرة عامة</span>
+        </button>
+        <button class="nav-item" data-page="analyzer">
+          <span class="nav-icon">⌁</span><span>تحليل النصوص</span>
+        </button>
+        <button class="nav-item" data-page="batch">
+          <span class="nav-icon">▤</span><span>معالجة الملفات</span>
+        </button>
+        <button class="nav-item" data-page="evaluation">
+          <span class="nav-icon">▥</span><span>أداء النموذج</span>
+        </button>
+        <button class="nav-item" data-page="training">
+          <span class="nav-icon">⚙</span><span>تدريب النموذج</span>
+        </button>
+        <button class="nav-item" data-page="methodology">
+          <span class="nav-icon">⌘</span><span>المنهجية العلمية</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <div class="system-card-head">
+            <span class="status-dot" id="sidebarStatusDot"></span>
+            <span id="sidebarStatus">جاري فحص النموذج</span>
+          </div>
+          <p>بيئة معالجة اللغة العربية</p>
+          <span class="system-version">BUILD 1.2.0</span>
+        </div>
+        <div class="sidebar-foot">RESEARCH · ANALYTICS · NLP</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+          <div>
+            <div class="breadcrumb">WORKSPACE <span>/</span> <b id="breadcrumbPage">OVERVIEW</b></div>
+            <div class="topbar-title" id="topbarTitle">لوحة التحكم</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="environment"><span class="environment-dot"></span> LOCAL ENVIRONMENT</div>
+          <div class="avatar">NLP</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-overview">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">ARABIC LANGUAGE ANALYTICS</div>
+              <h1>منصة تحليل اللغة العربية</h1>
+              <p>بيئة متكاملة لتصنيف النصوص، تحليل المشاعر، ومراقبة أداء نماذج معالجة اللغة الطبيعية.</p>
+            </div>
+            <div class="heading-actions">
+              <span class="live-indicator"><i></i> النظام متاح</span>
+              <button class="button button-primary" data-goto="analyzer">ابدأ التحليل <span>←</span></button>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <div class="hero-kicker">INTELLIGENT TEXT ANALYSIS</div>
+              <h2>من النص الخام إلى<br><em>رؤى قابلة للقياس</em></h2>
+              <p>حلّل النصوص العربية باستخدام مسار تعلم آلي يجمع بين خصائص الكلمات والحروف، مع أدوات للتقييم والتفسير ومراجعة النتائج.</p>
+              <button class="hero-link" data-goto="analyzer">جرّب محلل النصوص <span>↗</span></button>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orb orb-one"></div><div class="orb orb-two"></div>
+              <div class="visual-grid"></div>
+              <div class="floating-card card-top"><span class="mini-label">TEXT INPUT</span><b>النص العربي</b><small>Natural language</small></div>
+              <div class="flow-line"></div>
+              <div class="neural-core"><div class="core-inner">AI</div></div>
+              <div class="floating-card card-bottom"><span class="mini-label">MODEL OUTPUT</span><b>Sentiment Analysis</b><small>Classification pipeline</small></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><h2>مؤشرات النموذج</h2><p>آخر نتائج محفوظة من عملية التدريب والتقييم</p></div>
+            <span class="subtle-label">MODEL SNAPSHOT</span>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span>دقة التصنيف</span><span class="metric-symbol">◎</span></div>
+              <div class="metric-number" id="metricAccuracy">—</div>
+              <div class="metric-foot">Accuracy · Held-out test</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>متوسط F1</span><span class="metric-symbol">⌁</span></div>
+              <div class="metric-number" id="metricF1">—</div>
+              <div class="metric-foot">Macro F1 · Class-balanced</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>حجم بيانات العرض</span><span class="metric-symbol">▤</span></div>
+              <div class="metric-number" id="metricRows">—</div>
+              <div class="metric-foot">Educational sample records</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>الفئات</span><span class="metric-symbol">◌</span></div>
+              <div class="metric-number" id="metricClasses">—</div>
+              <div class="metric-foot">Positive · Neutral · Negative</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="surface-card distribution-card">
+              <div class="card-heading"><div><h3>توزيع الفئات</h3><p>توزيع بيانات العينة المستخدمة في العرض</p></div><span class="tiny-tag">DATA PROFILE</span></div>
+              <div class="distribution-body">
+                <div class="donut-wrap"><div class="donut" id="classDonut"><div><strong id="donutTotal">90</strong><small>RECORDS</small></div></div></div>
+                <div class="legend-list" id="classLegend">
+                  <div class="legend-row"><i class="legend-dot positive"></i><span>إيجابي</span><b>—</b></div>
+                  <div class="legend-row"><i class="legend-dot neutral"></i><span>محايد</span><b>—</b></div>
+                  <div class="legend-row"><i class="legend-dot negative"></i><span>سلبي</span><b>—</b></div>
+                </div>
+              </div>
+              <div class="chart-note">توزيع العينة لا يمثل بالضرورة انتشار المشاعر في الاستخدام الواقعي.</div>
+            </article>
+
+            <article class="surface-card pipeline-card">
+              <div class="card-heading"><div><h3>مسار المعالجة</h3><p>المراحل الأساسية داخل النظام</p></div><span class="tiny-tag">NLP PIPELINE</span></div>
+              <div class="pipeline">
+                <div class="pipeline-step"><span class="step-index">01</span><div><b>Text Input</b><small>استقبال النص العربي</small></div><span class="step-state">INPUT</span></div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step"><span class="step-index">02</span><div><b>Normalization</b><small>تطبيع وتنظيف محافظ</small></div><span class="step-state">CLEAN</span></div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step"><span class="step-index">03</span><div><b>Feature Extraction</b><small>Word + Character TF-IDF</small></div><span class="step-state">VECTORS</span></div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step"><span class="step-index">04</span><div><b>Classification</b><small>Logistic Regression</small></div><span class="step-state">MODEL</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="notice-panel"><span class="notice-icon">i</span><div><b>ملاحظة منهجية</b><p>النموذج الافتراضي مدرّب على 90 مثالاً تعليمياً مصمماً لاختبار وظائف التطبيق. المؤشرات المعروضة توضيحية ولا تمثل نتائج بحثية قابلة للتعميم أو أداءً إنتاجياً.</p></div></div>
+        </section>
+
+        <section class="page" id="page-analyzer">
+          <div class="page-heading compact-heading">
+            <div><div class="eyebrow">INTERACTIVE INFERENCE</div><h1>تحليل النصوص</h1><p>أدخلي نصاً عربياً وشاهدي كيف يعالجه النموذج ويحدد الفئة المتوقعة.</p></div>
+          </div>
+          <div class="analysis-layout">
+            <article class="surface-card input-card">
+              <div class="card-heading"><div><h3>منطقة إدخال النص</h3><p>يدعم النص العربي الفصيح والعامي، ضمن حدود بيانات التدريب.</p></div><span class="tiny-tag">INPUT</span></div>
+              <div class="sample-chips">
+                <button class="sample-chip" data-sample="الخدمة ممتازة والتجربة كانت رائعة">مثال إيجابي</button>
+                <button class="sample-chip" data-sample="التطبيق بطيء ومعقد ولا أنصح باستخدامه">مثال سلبي</button>
+                <button class="sample-chip" data-sample="تم إرسال التقرير إلى القسم المختص صباح اليوم">مثال محايد</button>
+              </div>
+              <textarea id="inputText" class="arabic-input" placeholder="اكتبي أو الصقي النص العربي هنا..." maxlength="3000"></textarea>
+              <div class="input-meta"><span id="charCount">0 / 3000</span><span>ARABIC TEXT</span></div>
+              <div class="form-actions"><button class="button button-primary" id="analyzeButton">تحليل النص <span>↗</span></button><button class="button button-ghost" id="clearText">مسح</button></div>
+              <div class="inline-error" id="analyzerError"></div>
+            </article>
+            <article class="surface-card result-card" id="resultPanel">
+              <div class="card-heading"><div><h3>نتيجة التحليل</h3><p>تظهر النتيجة بعد تشغيل النموذج</p></div><span class="tiny-tag">OUTPUT</span></div>
+              <div class="empty-result" id="emptyResult"><div class="empty-icon">⌁</div><b>بانتظار النص</b><p>أدخلي جملة عربية ثم اضغطي «تحليل النص» لعرض التصنيف ودرجات النموذج.</p></div>
+              <div class="result-content hidden" id="resultContent">
+                <div class="result-label">PREDICTED SENTIMENT</div>
+                <div class="prediction-heading"><strong id="predictionLabel">—</strong><span id="predictionPill">—</span></div>
+                <div class="result-divider"></div>
+                <div class="score-heading"><b>توزيع درجات النموذج</b><small>Probability estimates</small></div>
+                <div id="scoreBars" class="score-bars"></div>
+                <div class="normalized-block"><span>النص بعد التطبيع</span><p id="normalizedText"></p></div>
+                <div class="result-footnote">الدرجات تقديرات احتمالية للنموذج وليست ثقة معايرة، وقد تتأثر باللهجة والسياق والسخرية.</div>
+              </div>
+            </article>
+          </div>
+          <div class="notice-panel"><span class="notice-icon">i</span><div><b>حدود التفسير</b><p>تصنيف المشاعر مهمة لغوية تقريبية. قد يخطئ النموذج في السخرية أو النفي المركب أو النصوص المختلطة بين العربية والإنجليزية.</p></div></div>
+        </section>
+
+        <section class="page" id="page-batch">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">BATCH INFERENCE</div><h1>معالجة الملفات</h1><p>حلّلي عدداً من النصوص في عملية واحدة، ثم نزّلي النتائج بصيغة CSV.</p></div></div>
+          <div class="surface-card upload-card">
+            <div class="card-heading"><div><h3>رفع مجموعة البيانات</h3><p>الملف المطلوب CSV ويجب أن يحتوي على عمود باسم <code>text</code>.</p></div><span class="tiny-tag">CSV IMPORT</span></div>
+            <label class="upload-zone" for="batchFile" id="uploadZone">
+              <div class="upload-icon">⇧</div><b>اسحبي ملف CSV هنا أو اختاريه من جهازك</b><span>CSV · حتى 12 MB</span>
+              <input type="file" id="batchFile" accept=".csv,text/csv" hidden>
+            </label>
+            <div class="selected-file hidden" id="selectedFile"></div>
+            <div class="form-actions"><button class="button button-primary" id="batchButton" disabled>بدء تحليل الملف <span>↗</span></button><span class="inline-error" id="batchError"></span></div>
+          </div>
+          <div class="surface-card hidden" id="batchResults">
+            <div class="card-heading"><div><h3>نتائج المعالجة</h3><p id="batchSummary">—</p></div><button class="button button-secondary" id="downloadCsv">تنزيل النتائج CSV</button></div>
+            <div class="batch-distribution" id="batchDistribution"></div>
+            <div class="table-wrap"><table><thead><tr><th>النص</th><th>التصنيف</th><th>درجة النموذج</th></tr></thead><tbody id="batchTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-evaluation">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">MODEL EVALUATION</div><h1>أداء النموذج</h1><p>مراجعة مقاييس التصنيف وتقارير الأداء المحفوظة بعد التدريب.</p></div><button class="button button-secondary" id="refreshMetrics">تحديث البيانات ↻</button></div>
+          <div class="metrics-grid evaluation-metrics">
+            <article class="metric-card"><div class="metric-top"><span>Accuracy</span><span class="metric-symbol">◎</span></div><div class="metric-number" id="evalAccuracy">—</div><div class="metric-foot">Overall correct predictions</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Macro Precision</span><span class="metric-symbol">⌁</span></div><div class="metric-number" id="evalPrecision">—</div><div class="metric-foot">Unweighted class precision</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Macro Recall</span><span class="metric-symbol">⌖</span></div><div class="metric-number" id="evalRecall">—</div><div class="metric-foot">Unweighted class recall</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Macro F1</span><span class="metric-symbol">◈</span></div><div class="metric-number" id="evalF1">—</div><div class="metric-foot">Harmonic mean by class</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="surface-card"><div class="card-heading"><div><h3>تقرير الأداء حسب الفئة</h3><p>Precision, Recall and F1-score</p></div></div><div id="classReport" class="class-report"><div class="empty-state">لا توجد نتائج محفوظة بعد.</div></div></article>
+            <article class="surface-card"><div class="card-heading"><div><h3>مصفوفة الالتباس</h3><p>القيم الفعلية مقابل تنبؤات النموذج</p></div></div><div id="confusionMatrix" class="matrix-wrap"><div class="empty-state">لا توجد مصفوفة محفوظة بعد.</div></div></article>
+          </div>
+          <div class="notice-panel"><span class="notice-icon">i</span><div><b>كيف نقرأ المقاييس؟</b><p>Accuracy تقيس نسبة التنبؤات الصحيحة إجمالاً. Macro F1 يحسب متوسط F1 لكل فئة بالتساوي، لذلك يساعد على كشف ضعف الأداء على الفئات الأقل تمثيلاً.</p></div></div>
+        </section>
+
+        <section class="page" id="page-training">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">MODEL MANAGEMENT</div><h1>تدريب النموذج</h1><p>إعادة تدريب خط الأساس على بيانات مصنفة، مع حفظ النموذج وتقارير التقييم.</p></div></div>
+          <div class="training-layout">
+            <article class="surface-card">
+              <div class="card-heading"><div><h3>إعدادات التدريب</h3><p>اختاري بيانات التدريب وخيارات التقييم.</p></div><span class="tiny-tag">TRAINING CONFIG</span></div>
+              <label class="field-label">ملف البيانات (اختياري)</label>
+              <label class="training-file" for="trainingFile"><span>＋</span><span id="trainingFileName">استخدمي بيانات العرض أو ارفعي ملف CSV</span><input type="file" id="trainingFile" accept=".csv" hidden></label>
+              <div class="field-help">المخطط المطلوب: text,label — ويجب أن تحتوي كل فئة على مثالين على الأقل.</div>
+              <div class="field-row">
+                <div><label class="field-label" for="testSize">نسبة بيانات الاختبار</label><select id="testSize"><option value="0.2">20%</option><option value="0.25" selected>25%</option><option value="0.3">30%</option></select></div>
+                <div><label class="field-label" for="crossValidation">Cross-validation</label><select id="crossValidation"><option value="true" selected>مفعّل</option><option value="false">غير مفعّل</option></select></div>
+              </div>
+              <button class="button button-primary full-button" id="trainButton">تدريب النموذج الآن <span>↗</span></button>
+              <div class="training-status" id="trainingStatus"></div>
+            </article>
+            <article class="surface-card training-info">
+              <div class="card-heading"><div><h3>خط الأساس الحالي</h3><p>Baseline model configuration</p></div></div>
+              <div class="config-row"><span>Feature extraction</span><b>Word + Character TF-IDF</b></div>
+              <div class="config-row"><span>Classifier</span><b>Logistic Regression</b></div>
+              <div class="config-row"><span>Class weighting</span><b>Balanced</b></div>
+              <div class="config-row"><span>Split strategy</span><b>Stratified</b></div>
+              <div class="config-row"><span>Primary metric</span><b>Macro F1</b></div>
+              <div class="notice-panel compact-notice"><span class="notice-icon">!</span><div><b>قبل التدريب</b><p>استخدمي بيانات موثقة ومرخصة، واحتفظي بمجموعة اختبار مستقلة لا تُستخدم في ضبط النموذج.</p></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-methodology">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">TECHNICAL DOCUMENTATION</div><h1>المنهجية العلمية</h1><p>التصميم المنهجي للنظام، مبررات الاختيارات التقنية، وحدود الاستخدام.</p></div></div>
+          <div class="surface-card methodology-card">
+            <div class="method-step"><div class="method-index">01</div><div><h3>Problem Definition</h3><p>صياغة المهمة كمسألة تصنيف نصوص تحت التعلم المُراقب، حيث يتعلم النموذج الربط بين النصوص والفئات المحددة مسبقاً.</p></div><span class="method-type">TASK</span></div>
+            <div class="method-step"><div class="method-index">02</div><div><h3>Arabic Text Normalization</h3><p>توحيد Unicode، إزالة التشكيل والتطويل، وتوحيد بعض أشكال الألف والياء. تتم المحافظة على كلمات النفي لتجنب تغيير معنى الجملة.</p></div><span class="method-type">PREPROCESSING</span></div>
+            <div class="method-step"><div class="method-index">03</div><div><h3>Feature Representation</h3><p>دمج Word TF-IDF لالتقاط الكلمات والتراكيب القصيرة، وCharacter TF-IDF لالتقاط الأنماط الجزئية وبعض اختلافات التهجئة.</p></div><span class="method-type">VECTORIZATION</span></div>
+            <div class="method-step"><div class="method-index">04</div><div><h3>Classification</h3><p>استخدام Logistic Regression كخط أساس قابل للتفسير نسبياً وسريع التدريب، مع class_weight=balanced عند وجود تفاوت بين الفئات.</p></div><span class="method-type">MACHINE LEARNING</span></div>
+            <div class="method-step"><div class="method-index">05</div><div><h3>Evaluation & Error Analysis</h3><p>استخدام تقسيم طبقي للبيانات، وقياس Accuracy وMacro Precision وMacro Recall وMacro F1، ثم فحص مصفوفة الالتباس وتحليل الأخطاء.</p></div><span class="method-type">VALIDATION</span></div>
+          </div>
+          <div class="dashboard-grid">
+            <article class="surface-card"><div class="card-heading"><div><h3>المواد التعليمية</h3><p>محتوى مساعد لتدريس أساسيات NLP</p></div></div>
+              <a class="resource-link" href="/teaching/lecture_outline.md" download><span>▤</span><div><b>Lecture Outline</b><small>أهداف تعلم وخطة محاضرة</small></div><i>↓</i></a>
+              <a class="resource-link" href="/teaching/lab_guide.md" download><span>⌘</span><div><b>Practical Lab</b><small>تجربة عملية لبناء مصنف</small></div><i>↓</i></a>
+              <a class="resource-link" href="/teaching/quiz.md" download><span>☷</span><div><b>Quiz & Answer Key</b><small>أسئلة ومراجعة للمفاهيم</small></div><i>↓</i></a>
+              <a class="resource-link" href="/teaching/assessment_rubric.md" download><span>◈</span><div><b>Assessment Rubric</b><small>معايير تقييم مشروع الطلاب</small></div><i>↓</i></a>
+            </article>
+            <article class="surface-card"><div class="card-heading"><div><h3>حدود النموذج</h3><p>Limitations and responsible use</p></div></div>
+              <ul class="limitation-list">
+                <li>العينة المرفقة تعليمية صغيرة ولا تمثل جميع مستخدمي اللغة العربية.</li>
+                <li>قد تتأثر النتائج باللهجات والسخرية والكتابة المختلطة وتغير المجال.</li>
+                <li>درجات Logistic Regression ليست احتمالات معايرة بالضرورة.</li>
+                <li>لا يستخدم النموذج في قرارات عالية التأثير أو التشخيص الطبي أو التوظيف.</li>
+                <li>يجب توثيق مصدر البيانات وترخيصها وآلية وضع التصنيفات.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <footer class="app-footer"><span>ARABIC INTELLIGENCE · NLP WORKBENCH</span><span>RESEARCH & DEVELOPMENT</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

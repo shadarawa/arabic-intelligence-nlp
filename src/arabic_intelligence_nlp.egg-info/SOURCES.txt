@@ -1,0 +1,16 @@
+LICENSE
+README.md
+pyproject.toml
+src/arabic_intelligence/__init__.py
+src/arabic_intelligence/cli.py
+src/arabic_intelligence/dataset.py
+src/arabic_intelligence/modeling.py
+src/arabic_intelligence/preprocessing.py
+src/arabic_intelligence_nlp.egg-info/PKG-INFO
+src/arabic_intelligence_nlp.egg-info/SOURCES.txt
+src/arabic_intelligence_nlp.egg-info/dependency_links.txt
+src/arabic_intelligence_nlp.egg-info/requires.txt
+src/arabic_intelligence_nlp.egg-info/top_level.txt
+tests/test_dataset.py
+tests/test_modeling.py
+tests/test_preprocessing.py
